@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedDragon HTML Deployer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ffdd40;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .editor-section, .preview-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+        
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+        
+        button {
+            background: #ffdd40;
+            color: #1a2a6c;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background: #ffc107;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .preview-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            min-height: 300px;
+            padding: 15px;
+            color: #333;
+            overflow: auto;
+        }
+        
+        .deployed-websites {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+        }
+        
+        .website-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .website-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 20px;
+            flex: 1;
+            min-width: 250px;
+            transition: transform 0.3s ease;
+        }
+        
+        .website-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .website-url {
+            color: #ffdd40;
+            font-weight: 600;
+            text-decoration: none;
+            display: block;
+            margin: 10px 0;
+            word-break: break-all;
+        }
+        
+        .website-url:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        .instructions h3 {
+            margin-bottom: 15px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .hosting-options {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+        }
+        
+        .hosting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .hosting-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .hosting-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .hosting-card h3 {
+            color: #ffdd40;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .hosting-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-dragon"></i> RedDragon Deployer
+            </div>
+            <h1>HTML to Website Maker</h1>
+            <p class="subtitle">Deploy your HTML projects instantly. Your website will be available at: <strong>host.reddragon.dfs/your-web-name</strong></p>
+        </header>
+        
+        <div class="main-content">
+            <section class="editor-section">
+                <h2 class="section-title">Deploy Your Website</h2>
+                <div class="input-group">
+                    <label for="web-name">Your Web Name</label>
+                    <input type="text" id="web-name" placeholder="Enter a unique name for your website">
+                </div>
+                <div class="input-group">
+                    <label for="html-content">HTML Content</label>
+                    <textarea id="html-content" placeholder="Paste your HTML code here..."></textarea>
+                </div>
+                <button id="deploy-btn">
+                    <i class="fas fa-rocket"></i> Deploy Website
+                </button>
+            </section>
+            
+            <section class="preview-section">
+                <h2 class="section-title">Live Preview</h2>
+                <div class="preview-container" id="preview">
+                    <p>Your website preview will appear here...</p>
+                </div>
+            </section>
+        </div>
+        
+        <section class="deployed-websites">
+            <h2 class="section-title">Recently Deployed Websites</h2>
+            <div class="website-list">
+                <div class="website-card">
+                    <h3>Personal Portfolio</h3>
+                    <a href="#" class="website-url">host.reddragon.dfs/john-portfolio</a>
+                    <p>Deployed 2 hours ago</p>
+                </div>
+                <div class="website-card">
+                    <h3>Online Store</h3>
+                    <a href="#" class="website-url">host.reddragon.dfs/tech-store</a>
+                    <p>Deployed 1 day ago</p>
+                </div>
+                <div class="website-card">
+                    <h3>Travel Blog</h3>
+                    <a href="#" class="website-url">host.reddragon.dfs/wanderlust</a>
+                    <p>Deployed 3 days ago</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="hosting-options">
+            <h2 class="section-title">Free Hosting Options</h2>
+            <p>You can host this HTML Deployer on these free platforms:</p>
+            <div class="hosting-grid">
+                <div class="hosting-card">
+                    <h3>GitHub Pages</h3>
+                    <p>Free hosting for static websites with custom domain support.</p>
+                </div>
+                <div class="hosting-card">
+                    <h3>Netlify</h3>
+                    <p>Free tier for static sites with continuous deployment from Git.</p>
+                </div>
+                <div class="hosting-card">
+                    <h3>Vercel</h3>
+                    <p>Free tier with custom domains and automatic SSL certificates.</p>
+                </div>
+                <div class="hosting-card">
+                    <h3>Firebase Hosting</h3>
+                    <p>Free tier with 1GB storage and global CDN.</p>
+                </div>
+            </div>
+        </section>
+        
+        <div class="instructions">
+            <h3>How to Use This Deployer</h3>
+            <ol>
+                <li>Choose a unique name for your website (this will be part of your URL)</li>
+                <li>Paste your HTML code into the HTML Content area</li>
+                <li>Click the "Deploy Website" button to publish your site</li>
+                <li>Your website will be instantly available at host.reddragon.dfs/your-web-name</li>
+                <li>You can update your website at any time by using the same web name</li>
+            </ol>
+        </div>
+        
+        <footer>
+            <p>RedDragon HTML Deployer &copy; 2023 | Unlimited websites, forever free</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const webNameInput = document.getElementById('web-name');
+            const htmlContentInput = document.getElementById('html-content');
+            const deployBtn = document.getElementById('deploy-btn');
+            const previewDiv = document.getElementById('preview');
+            
+            // Update preview as user types
+            htmlContentInput.addEventListener('input', updatePreview);
+            
+            // Deploy button functionality
+            deployBtn.addEventListener('click', function() {
+                const webName = webNameInput.value.trim();
+                const htmlContent = htmlContentInput.value.trim();
+                
+                if (!webName) {
+                    alert('Please enter a name for your website');
+                    return;
+                }
+                
+                if (!htmlContent) {
+                    alert('Please enter some HTML content');
+                    return;
+                }
+                
+                // In a real application, this would send the data to a server
+                // For this example, we'll simulate deployment
+                simulateDeployment(webName, htmlContent);
+            });
+            
+            function updatePreview() {
+                previewDiv.innerHTML = htmlContentInput.value || '<p>Your website preview will appear here...</p>';
+            }
+            
+            function simulateDeployment(webName, htmlContent) {
+                // Show loading state
+                deployBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deploying...';
+                deployBtn.disabled = true;
+                
+                // Simulate server request
+                setTimeout(function() {
+                    // Show success message
+                    alert(`Website deployed successfully!\nYour website is now live at: host.reddragon.dfs/${webName}`);
+                    
+                    // Reset button
+                    deployBtn.innerHTML = '<i class="fas fa-rocket"></i> Deploy Website';
+                    deployBtn.disabled = false;
+                    
+                    // Add to recently deployed (in a real app, this would come from a server)
+                    const websitesList = document.querySelector('.website-list');
+                    const newWebsite = document.createElement('div');
+                    newWebsite.className = 'website-card';
+                    newWebsite.innerHTML = `
+                        <h3>${webName}</h3>
+                        <a href="#" class="website-url">host.reddragon.dfs/${webName}</a>
+                        <p>Deployed just now</p>
+                    `;
+                    websitesList.prepend(newWebsite);
+                    
+                }, 2000);
+            }
+            
+            // Example HTML content for new users
+            const exampleHTML = `<!DOCTYPE html>
+<html>
+<head>
+    <title>My New Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            text-align: center;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        p {
+            color: #7f8c8d;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to My Website</h1>
+    <p>This is my newly deployed website on RedDragon Hosting!</p>
+    <p>Edit this HTML to create your own content.</p>
+</body>
+</html>`;
+            
+            // Set example HTML if the textarea is empty
+            if (!htmlContentInput.value) {
+                htmlContentInput.value = exampleHTML;
+                updatePreview();
+            }
+        });
+    </script>
+</body>
+  </html>
